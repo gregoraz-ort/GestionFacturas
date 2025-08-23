@@ -23,11 +23,12 @@ import ort.da.facturas.modelo.Producto;
 
 public class PracticoExperto {
 
+
     @PostMapping("/ejercicio2_1")
-    public ProductoDto productoMasBarato(){
-    
+    public Producto productoMasBarato(){
+
         Producto producto = SistemaStock.getInstancia().productoMasBarato();
-        return new ProductoDto(producto);
+        return producto;//new ProductoDto(producto);
     }
     @PostMapping("/ejercicio2_2")
     public Boolean clienteComproProducto(@RequestParam int posCliente,@RequestParam int posProducto){
