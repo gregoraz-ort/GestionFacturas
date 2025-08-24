@@ -4,6 +4,7 @@
  */
 package ort.da.experto.endPoints;
 
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,11 +25,11 @@ import ort.da.facturas.modelo.Producto;
 public class PracticoExperto {
 
 
-    @PostMapping("/ejercicio2_1")
-    public Producto productoMasBarato(){
+    @GetMapping("/ejercicio2_1")
+    public ProductoDto productoMasBarato(){
 
         Producto producto = SistemaStock.getInstancia().productoMasBarato();
-        return producto;//new ProductoDto(producto);
+        return new ProductoDto(producto);
     }
     @PostMapping("/ejercicio2_2")
     public Boolean clienteComproProducto(@RequestParam int posCliente,@RequestParam int posProducto){
