@@ -11,5 +11,4 @@ public class ExpertoApplication {
             DatosPrueba.cargar();
             SpringApplication.run(ExpertoApplication.class, args);
 	}
-
 }
